@@ -1,13 +1,10 @@
-use std::{
-    env,
-    fs::File,
-    io::{self, Read},
-};
+use std::{env, fs::File, io::Read};
 
-use crate::{day1::Day1, day2::Day2};
+use crate::{day1::Day1, day2::Day2, day3::Day3};
 
 pub mod day1;
 pub mod day2;
+pub mod day3;
 
 trait Solution {
     fn part1(&self, input: Vec<String>) -> String;
@@ -22,9 +19,16 @@ fn main() {
     let solution: Box<dyn Solution> = match day {
         1 => Box::new(Day1::default()),
         2 => Box::new(Day2::default()),
-        _ => panic!("not yet implemented"),
+        3 => Box::new(Day3::default()),
+        _ => {
+            eprintln!("day {day} not yet implemented");
+            return;
+        }
     };
-    let input = read_input(&format!("input/{day}.txt")).expect("read real input");
+    let Some(input) = read_input(&format!("input/{day}.txt")) else {
+        eprintln!("missing input file: input/{day}.txt");
+        return;
+    };
     println!("p1 - {}", solution.part1(input.clone()));
     println!("p2 - {}", solution.part2(input.clone()));
 }
