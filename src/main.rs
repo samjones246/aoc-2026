@@ -1,11 +1,12 @@
 use std::{env, fs::File, io::Read};
 
-use crate::{day1::Day1, day2::Day2, day3::Day3, day4::Day4};
+use crate::{day1::Day1, day2::Day2, day3::Day3, day4::Day4, day5::Day5};
 
 pub mod day1;
 pub mod day2;
 pub mod day3;
 pub mod day4;
+pub mod day5;
 
 trait Solution {
     fn part1(&self, input: Vec<String>) -> String;
@@ -22,6 +23,7 @@ fn main() {
         2 => Box::new(Day2::default()),
         3 => Box::new(Day3::default()),
         4 => Box::new(Day4::default()),
+        5 => Box::new(Day5::default()),
         _ => {
             eprintln!("day {day} not yet implemented");
             return;
